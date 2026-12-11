@@ -1,0 +1,40 @@
+{
+  "name": "wechat-ide-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency, AI-agent-ready CLI wrapper for WeChat DevTools (wechatide) with fast path resolution and cross-shell Windows/macOS support.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "wechat",
+    "wechat-devtools",
+    "wechatide",
+    "miniprogram",
+    "cli",
+    "ai-agent",
+    "windows",
+    "powershell"
+  ],
+  "bin": {
+    "wechatide": "./bin/wechatide.mjs",
+    "wechat-ide-cli": "./bin/wechatide.mjs"
+  },
+  "files": [
+    "assets/",
+    "bin/",
+    "lib/",
+    "scripts/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node ./bin/wechatide.mjs --cli-doctor",
+    "where": "node ./bin/wechatide.mjs --cli-where",
+    "install-shim": "node ./scripts/install-shim.mjs",
+    "uninstall-shim": "node ./scripts/install-shim.mjs --uninstall"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
