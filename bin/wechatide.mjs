@@ -15,8 +15,19 @@ const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'package.js
 const args = process.argv.slice(2);
 const first = args[0];
 
+if (first === 'miniapp' || !args.length) {
+  const { lifecycle } = await import('../lib/lifecycle.mjs');
+  const result = await lifecycle(first ? args.slice(1) : ['help']);
+  // Flush large structured results even when stdout is a pipe.
+  await new Promise(resolve => process.stdout.write(JSON.stringify(result) + '\n', resolve));
+  process.exit(result.ok ? 0 : 1);
+}
+
 function printHelp() {
   console.log(`wechat-ide-cli v${pkg.version} - Zero-dependency CLI wrapper for WeChat DevTools (wechatide)
+
+Lifecycle commands:
+  wechatide miniapp help                 One public entry point, JSON contracts and supported actions
 
 Wrapper Commands (namespaced with --cli-* to never collide with official commands):
   wechatide --cli-open-simulator <dir> [--dry-run] Open the local simulator via the official desktop CLI (no QR)

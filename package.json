@@ -15,8 +15,7 @@
     "powershell"
   ],
   "bin": {
-    "wechatide": "./bin/wechatide.mjs",
-    "wechat-ide-cli": "./bin/wechatide.mjs"
+    "wechatide": "./bin/wechatide.mjs"
   },
   "files": [
     "assets/",

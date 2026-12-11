@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-- Add `--cli-open-simulator <dir> [--dry-run]` to open an importable local mini program/game through the desktop CLI without Agent client flags or QR actions. Includes UniApp output checks and a focused workflow skill.
+- Add one documented lifecycle entry point, `wechatide miniapp`, for native WeChat and uni-app projects. Separate simulator opening, device QR preview, artifact validation, and development-version upload.
+- Replace the standalone simulator skill with one original `wechat-miniapp-lifecycle` skill, including artifact selection, machine result handling, upload consent, and manual review/publish handoff. Existing installations should replace rather than duplicate the skill.
+- Add `--cli-open-simulator <dir> [--dry-run]` to open an importable local mini program/game through the desktop CLI without Agent client flags or QR actions. Includes checks for importable UniApp output; existing callers remain supported.
 
 ## [1.0.0] - 2026-12-11
 
