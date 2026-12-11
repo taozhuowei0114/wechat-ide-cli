@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Add `--cli-open-simulator <dir> [--dry-run]` to open an importable local mini program/game through the desktop CLI without Agent client flags or QR actions. Includes UniApp output checks and a focused workflow skill.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

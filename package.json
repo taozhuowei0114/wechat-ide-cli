@@ -23,6 +23,7 @@
     "bin/",
     "lib/",
     "scripts/",
+    "skills/",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"

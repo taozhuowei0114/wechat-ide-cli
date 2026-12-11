@@ -27,6 +27,20 @@ wechatide --cli-doctor
 
 ---
 
+## 本地模拟器：不要把开窗当成扫码预览
+
+```powershell
+wechatide --cli-open-simulator "D:\示例 工程\dist\build\mp-weixin"
+# 只显示将执行的命令与目录，不操作 IDE：
+wechatide --cli-open-simulator "D:\示例 工程" --dry-run
+```
+
+它复用官方桌面 CLI（Windows `cli.bat open --project "<dir>"`；macOS `cli open --project "<dir>"`），不注入 Agent 的 `-c`，不固定端口。目录须含 `project.config.json` 以及其 `miniprogramRoot` 对应的 `app.json` 或小游戏 `game.json`。支持唯一可导入的 UniApp build/dev 输出；同时存在时须指定一个，不自动重编。首次输出正在连接旧服务并不表示失败，看最终结果；成功打开项目不等于验证页面功能。扫码用 `preview`，不是该命令的下一步。
+
+`wechatide` / `wechat-ide-cli` 是本包装器；安装目录中的 `wechatidecli.cmd` 不是此包装器。使用 `wechatide -c Antigravity open_project_window` 等 Agent 命令时仍须遵循其权限与登录流程，同时检查 JSON 的 `ok` 和错误码；曾出现对 UniApp 源码根目录返回 `ok:false / PROJECT_CONFIG_JSON_ERROR` 而进程退出码仍为 0 的情况。
+
+[本地模拟器 skill](skills/wechat-local-simulator/SKILL.md) 可复制到 Agent 的 skills 目录；更新后同步同一文件。若多个客户端的 skills 根目录是软链，只需更新真实目录一次。不要改写腾讯安装目录或把这个说明写进官方 skill。
+
 ## 为什么使用这个项目？
 
 微信开发者工具 2.02+ 已原生内置 `wechatide` CLI（涵盖开窗、预览、截图、自动化、日志、云开发等 40+ AI 工具），无需再部署重型 MCP Server。但在 Windows 下直接让 AI 调用原生 `wechatide` 经常卡在环境问题上：

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locateWechatIde, readUserConfig, writeUserConfig, CONFIG_FILE } from '../lib/locate.mjs';
 import { applyDefaultClient, runWechatIde } from '../lib/runner.mjs';
+import { parseOpenArgs, localOpenArgs } from '../lib/simulator.mjs';
 import { runDoctor } from '../lib/doctor.mjs';
 import { installShims, uninstallShims } from '../scripts/install-shim.mjs';
 
@@ -18,6 +19,7 @@ function printHelp() {
   console.log(`wechat-ide-cli v${pkg.version} - Zero-dependency CLI wrapper for WeChat DevTools (wechatide)
 
 Wrapper Commands (namespaced with --cli-* to never collide with official commands):
+  wechatide --cli-open-simulator <dir> [--dry-run] Open the local simulator via the official desktop CLI (no QR)
   wechatide --cli-where [--json]        Print resolved WeChat DevTools binary path
   wechatide --cli-doctor                Run environment, shim, and IDE diagnostics
   wechatide --cli-set-root <dir>        Save custom WeChat DevTools install directory
@@ -31,7 +33,7 @@ All other arguments (including -h / --help) are forwarded verbatim to WeChat Dev
 
 Examples:
   wechatide -c Antigravity check_wechatide_status --skill-version 0.3.9
-  wechatide -c Antigravity open_project_window --project "D:\\path\\to\\miniapp"
+  wechatide --cli-open-simulator "D:\\path\\to\\miniapp"
 `);
 }
 
@@ -101,6 +103,27 @@ if (first === '--cli-install') {
 if (first === '--cli-uninstall') {
   console.log(JSON.stringify(uninstallShims(), null, 2));
   process.exit(0);
+}
+
+if (first === '--cli-open-simulator') {
+  try {
+    const { project, dryRun } = parseOpenArgs(args.slice(1));
+    const cli = locateWechatIde(process.platform, 'desktop');
+    if (!cli) throw new Error('Official desktop CLI (cli.bat / cli) not found. Set WECHAT_DEVTOOLS_ROOT to the DevTools install directory.');
+    const argv = localOpenArgs(cli.bin, project);
+    if (dryRun) {
+      console.log(JSON.stringify({ dryRun: true, bin: cli.bin, project, argv }, null, 2));
+    } else {
+      // Unlike skill-cli, the official local-open command does not accept a client (-c).
+      const run = runWechatIde(cli.bin, argv);
+      if (run.error) throw run.error;
+      process.exitCode = run.status ?? 1;
+    }
+  } catch (error) {
+    console.error(`[wechat-ide-cli] ${error.message}`);
+    process.exitCode = 1;
+  }
+  process.exit(process.exitCode ?? 0);
 }
 
 // Default: transparent proxy to WeChat DevTools wechatide binary
